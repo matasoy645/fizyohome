@@ -28,10 +28,10 @@ const UZMAN = [
   {id:8,ad:'Emre Şahin',ilce:'Beylikdüzü',alan:['ameliyat','hareket'],yil:5,puan:4.5,yorum:21,ucret:1100,one:false,y:['Omuz ameliyatımdan sonra hızlı toparladım.','İletişimi çok iyi.']}
 ];
 const KIM = [
-  ['ameliyat','20860603','Ameliyat sonrası iyileşenler','Protez, bağ ve kırık ameliyatlarından sonra hareket açıklığını ve gücü geri kazanmak için.','Fizyoterapist, hastanın dizine tedavi uyguluyor'],
-  ['felc','10847989','Felç geçirenler','Kol, el ve yürüme becerilerini adım adım yeniden çalışmak için.','Hasta, elinde küçük bir egzersiz topu sıkıyor'],
-  ['yasli','7551678','Yaşlılar','Denge, kas gücü ve düşmeden güvenle yürümek için.','İki kişi yaşlı bir adamın evinde yürümesine destek oluyor'],
-  ['hareket','29372743','Hareketi kısıtlı olanlar','Merdiven, yatak ve banyo gibi günlük işlerde daha bağımsız olmak için.','Yaşlı bir kadın, yardım alarak merdivenden iniyor']
+  ['ameliyat','20860603','Ameliyat sonrası iyileşme sürecinde olanlar','Protez, bağ ve kırık ameliyatlarından sonra hareket açıklığını ve gücü geri kazanmak için.','Fizyoterapist, hastanın dizine tedavi uyguluyor'],
+  ['felc','10847989','Felçli hastalar','Kol, el ve yürüme becerilerini adım adım yeniden çalışmak için.','Hasta, elinde küçük bir egzersiz topu sıkıyor'],
+  ['yasli','7551678','Yaşlı hastalar','Denge, kas gücü ve düşmeden güvenle yürümek için.','İki kişi yaşlı bir adamın evinde yürümesine destek oluyor'],
+  ['hareket','29372743','Hareket kısıtlılığı bulunanlar','Merdiven, yatak ve banyo gibi günlük işlerde daha bağımsız olmak için.','Yaşlı bir kadın, yardım alarak merdivenden iniyor']
 ];
 const foto = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
@@ -43,7 +43,7 @@ $('nav').onclick = () => menu(false);
 /* Kimler için */
 $('who').innerHTML = KIM.map(([k, f, b, t, alt]) => `<article><img loading="lazy" src="${foto(f, 800)}" alt="${alt}"><h3>${b}</h3><p>${t}</p><button data-alan="${k}">Uzmanları gör</button></article>`).join('');
 $('who').onclick = e => { const k = e.target.dataset.alan; if (k) { $('fAlan').value = k; listele(); git(); } };
-$('kredi').innerHTML = ['7551622','7551611','7551608','20860588',...KIM.map(k => k[1])].map((id, i) => `<a href="https://www.pexels.com/photo/${id}/">${i + 1}</a>`).join(', ');
+$('kredi').innerHTML = ['7551622','7551611','7551608','20860588','7551627','7551614',...KIM.map(k => k[1])].map((id, i) => `<a href="https://www.pexels.com/photo/${id}/">${i + 1}</a>`).join(', ');
 
 /* Arama ve liste */
 const ilceler = Object.keys(ILCE).map(i => `<option${i === 'Kadıköy' ? ' selected' : ''}>${i}</option>`).join('');
@@ -76,6 +76,30 @@ function listele() {
   </article>`).join('');
 }
 $('liste').onclick = e => { const id = e.target.dataset.id; if (id) randevuAc(UZMAN.find(u => u.id == id)); };
+
+/* Yönlendirme */
+const YON = {
+  ameliyat: 'Ameliyat sonrası dönemde eklem hareketini ve kas gücünü geri kazandırmaya odaklanan bir uzman uygundur.',
+  felc: 'Kol, el, denge ve yürüme becerilerini yeniden çalıştıran, inme deneyimi olan bir uzman uygundur.',
+  yasli: 'Denge, kas gücü ve düşme riskine odaklanan bir uzman uygundur.',
+  hareket: 'Eklem açıklığı ve günlük hareketler üzerine çalışan bir uzman uygundur.'
+};
+const yonBul = () => {
+  const v = Object.fromEntries(new FormData($('yon')));
+  const k = v.d !== 'diger' ? v.d : v.y === '1' ? 'yasli' : 'hareket';
+  const ek = v.h === '2' ? ' Yatakta egzersiz ve doğru taşıma konusunda deneyimini de sorun.' : v.h === '1' ? ' Baston veya yürüteç kullanımını da birlikte değerlendirin.' : '';
+  $('yonB').textContent = ALAN[k]; $('yonT').textContent = YON[k] + ek;
+  $('yonS').textContent = UZMAN.filter(u => u.alan.includes(k)).length + ' uzmanı göster';
+  return k;
+};
+$('yon').onchange = yonBul;
+$('yon').onsubmit = e => { e.preventDefault(); $('fAlan').value = yonBul(); listele(); git(); };
+yonBul();
+
+/* Yazı boyutu */
+const boyut = b => { document.documentElement.classList.toggle('buyuk', b); $('buyut').setAttribute('aria-pressed', b); $('buyut').textContent = b ? 'Yazıları küçült' : 'Yazıları büyüt'; store.set('buyuk', b); };
+$('buyut').onclick = () => boyut(!document.documentElement.classList.contains('buyuk'));
+boyut(store.get('buyuk', false));
 
 /* Randevu */
 const dlg = $('dlg');
@@ -138,22 +162,35 @@ $('dlgIc').onclick = e => { const id = e.target.dataset.sil; if (id) { randevula
 $('randevuBtn').onclick = () => liste2('Randevularım');
 
 /* Gelişim takibi */
-const SEANS = [
-  [62, 'Şişlik belirgin. Ayak bileği pompası ve destekli bükme çalışıldı. Yürüteçle 10 metre yürüdü.'],
-  [71, 'Ağrı 7’den 5’e indi. Yatak kenarında oturma ve kalkma eklendi.'],
-  [80, 'Yürüteçle 40 metre yürüdü. Ön uyluk kasında güçlenme var.'],
-  [88, 'Merdivende iki basamak denendi, destekle güvenliydi.'],
-  [97, 'Bastona geçildi. Gece ağrısı kalmadı.'],
-  [105, 'Desteksiz sandalyeden kalkıyor. Sonraki hedef: bir kat merdiveni bastonsuz çıkmak.']
+const ORNEK = [
+  [62, 8, 'Şişlik belirgin. Ayak bileği pompası ve destekli bükme çalışıldı. Yürüteçle 10 metre yürüdü.'],
+  [71, 5, 'Ağrı 8’den 5’e indi. Yatak kenarında oturma ve kalkma eklendi.'],
+  [80, 5, 'Yürüteçle 40 metre yürüdü. Ön uyluk kasında güçlenme var.'],
+  [88, 4, 'Merdivende iki basamak denendi, destekle güvenliydi.'],
+  [97, 3, 'Bastona geçildi. Gece ağrısı kalmadı.'],
+  [105, 2, 'Desteksiz sandalyeden kalkıyor. Sonraki hedef: bir kat merdiveni bastonsuz çıkmak.']
 ];
+let ekler = store.get('raporlar', []);
+let SEANS = [...ORNEK, ...ekler];
 const seansSec = n => {
   $('aci').textContent = SEANS[n][0] + '°';
-  $('bars').innerHTML = SEANS.map(([a], i) => `<button data-n="${i}" aria-pressed="${i === n}" aria-label="${i + 1}. seans, ${a} derece">${a}°<i style="height:${a / 120 * 72}%"></i>${i + 1}</button>`).join('');
-  $('rapor').innerHTML = `<h3>${n + 1}. seans raporu</h3><p>${SEANS[n][1]}</p>`;
+  $('bars').innerHTML = SEANS.map(([a], i) => `<button data-n="${i}" aria-pressed="${i === n}" aria-label="${i + 1}. seans, ${a} derece">${a}°<i style="height:${a / 140 * 74}%"></i>${i + 1}</button>`).join('');
+  $('rapor').innerHTML = `<h3>${n + 1}. seans raporu</h3><p>${esc(SEANS[n][2])}</p><p><b>Ağrı düzeyi: ${SEANS[n][1]}/10</b></p>`;
+  $('sifirla').hidden = !ekler.length;
 };
 $('bars').onclick = e => { const b = e.target.closest('button'); if (b) { const n = +b.dataset.n; seansSec(n); $('bars').children[n].focus(); } };
+const ekle = l => { ekler = l; store.set('raporlar', l); SEANS = [...ORNEK, ...l]; seansSec(SEANS.length - 1); };
 seansSec(SEANS.length - 1);
-
+$('sifirla').onclick = () => ekle([]);
+const rfYaz = () => { $('rfAo').textContent = $('rfA').value + '°'; $('rfGo').textContent = $('rfG').value + '/10'; };
+$('raporF').oninput = rfYaz; rfYaz();
+$('raporF').onsubmit = e => {
+  e.preventDefault();
+  const not = $('rfN').value.trim();
+  if (!not) { $('rfN').value = ''; $('raporF').reportValidity(); return; }
+  ekle([...ekler, [+$('rfA').value, +$('rfG').value, not]].slice(-2));
+  $('rfN').value = ''; $('takip').scrollIntoView();
+};
 const EGZ = [['Topuk kaydırma','3 set, 10 tekrar'],['Düz bacak kaldırma','3 set, 8 tekrar'],['Sandalyeden kalkma','2 set, 10 tekrar'],['Ev içinde yürüyüş','10 dakika'],['Buz uygulaması','15 dakika']];
 const d0 = new Date(), bugun = [d0.getFullYear(), d0.getMonth() + 1, d0.getDate()].join('-');
 const kayit = store.get('egz', {});

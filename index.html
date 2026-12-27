@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FizyoHome: evde fizik tedavi</title>
-<meta name="description" content="Ameliyat sonrası, felçli, yaşlı veya hareket kısıtlılığı olan hastaları ruhsatlı fizyoterapistlerle evlerinde buluşturan randevu ve takip platformu.">
+<meta name="description" content="Ameliyat sonrası iyileşme sürecinde olan, felçli, yaşlı veya hareket kısıtlılığı olan hastaları ruhsatlı fizyoterapistlerle evlerinde buluşturan randevu ve takip platformu.">
 <meta property="og:title" content="FizyoHome: evde fizik tedavi">
 <meta property="og:description" content="Size en yakın fizyoterapisti bulun, evinize randevu alın, gelişimi dijital olarak takip edin.">
 <meta property="og:image" content="https://images.pexels.com/photos/7551622/pexels-photo-7551622.jpeg?auto=compress&cs=tinysrgb&w=1200">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 19 20 5l16 14v17H4z' fill='%23262b4f'/%3E%3Cpath d='M20 14v16M12 22h16' stroke='%23f6d658' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 19 20 5l16 14v17H4z' fill='%2316294d'/%3E%3Cpath d='M20 14v16M12 22h16' stroke='%23a6c8ee' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
 <header class="top">
   <a class="logo" href="#" aria-label="FizyoHome ana sayfa">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 5l16 14v17H4z" fill="#262b4f"/><path d="M20 14v16M12 22h16" stroke="#f6d658" stroke-width="5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 5l16 14v17H4z" fill="#16294d"/><path d="M20 14v16M12 22h16" stroke="#a6c8ee" stroke-width="5" stroke-linecap="round"/></svg>
     FizyoHome
   </a>
   <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="nav">Menü</button>
@@ -27,8 +27,10 @@
     <a href="#kimler">Kimler için</a>
     <a href="#bul">Fizyoterapist bul</a>
     <a href="#takip">Gelişim takibi</a>
+    <a href="#hakkimizda">Hakkımızda</a>
     <a href="#model">Gelir modeli</a>
     <a href="#sss">Sorular</a>
+    <button id="buyut" class="mine" aria-pressed="false">Yazıları büyüt</button>
     <button id="randevuBtn" class="mine">Randevularım <b id="randevuSay">0</b></button>
   </nav>
 </header>
@@ -38,7 +40,7 @@
 <section class="hero">
   <div class="lead">
     <h1>Fizyoterapistiniz evinize gelsin</h1>
-    <p>Ameliyat sonrası iyileşen, felç geçirmiş, yaşlı ya da hareket etmekte zorlanan hastaları ruhsatlı fizyoterapistlerle buluşturuyoruz. Uzmanı seçin, randevuyu alın, gelişimi birlikte izleyin.</p>
+    <p>Ameliyat sonrası iyileşme sürecinde olan, felçli, yaşlı veya hareket kısıtlılığı bulunan hastaları ruhsatlı fizyoterapistlerle buluşturuyoruz. Uzmanı seçin, randevuyu alın, gelişimi birlikte izleyin.</p>
     <form id="ara" class="search">
       <label for="araIlce">İlçeniz<select id="araIlce"></select></label>
       <label for="araAlan">İhtiyacınız<select id="araAlan"></select></label>
@@ -51,6 +53,32 @@
 <section class="band" id="kimler">
   <h2>Hastaneye gitmek zorsa, tedavi eve gelir</h2>
   <div class="who" id="who"></div>
+</section>
+
+<section class="band pale" id="yonlendir">
+  <div class="guide">
+    <div>
+      <h2>Hangi uzmana ihtiyacınız var?</h2>
+      <p>Üç kısa soruyu yanıtlayın, size uygun uzmanlık alanını gösterelim. Bu bir teşhis değildir; tedavi kararını hekiminiz ve fizyoterapistiniz verir.</p>
+    </div>
+    <form id="yon" class="panel">
+      <fieldset class="pick"><legend>Sizi en iyi anlatan durum</legend>
+        <label><input type="radio" name="d" value="ameliyat" checked><span>Yakın zamanda ameliyat</span></label>
+        <label><input type="radio" name="d" value="felc"><span>Felç (inme)</span></label>
+        <label><input type="radio" name="d" value="diger"><span>İkisi de değil</span></label>
+      </fieldset>
+      <fieldset class="pick"><legend>Hastanın yaşı</legend>
+        <label><input type="radio" name="y" value="0" checked><span>65’ten küçük</span></label>
+        <label><input type="radio" name="y" value="1"><span>65 ve üzeri</span></label>
+      </fieldset>
+      <fieldset class="pick"><legend>Evin içinde hareket</legend>
+        <label><input type="radio" name="h" value="0" checked><span>Tek başına yürüyor</span></label>
+        <label><input type="radio" name="h" value="1"><span>Destekle yürüyor</span></label>
+        <label><input type="radio" name="h" value="2"><span>Çoğunlukla yatakta</span></label>
+      </fieldset>
+      <div class="answer" aria-live="polite"><h3 id="yonB"></h3><p id="yonT"></p><button class="btn" id="yonS"></button></div>
+    </form>
+  </div>
 </section>
 
 <section class="band navy" id="nasil">
@@ -80,7 +108,22 @@
   <div class="list" id="liste"></div>
 </section>
 
-<section class="band yellow" id="takip">
+<section class="band pale" id="hazirlik">
+  <div class="split">
+    <img loading="lazy" src="https://images.pexels.com/photos/7551627/pexels-photo-7551627.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Genç bir uzman, yaşlı hastanın kollarını yana açmasına yardım ediyor">
+    <div>
+      <h2>İlk seanstan önce evi hazırlayın</h2>
+      <ul class="plain">
+        <li><b>Belgeleri bir araya koyun.</b> Tanı, ameliyat raporu, hekim önerileri ve kullanılan ilaçların listesi.</li>
+        <li><b>Yer açın.</b> Yatağın veya koltuğun yanında iki adımlık boş alan yeterli olur.</li>
+        <li><b>Kayma riskini kaldırın.</b> Gevşek halıları ve yerdeki kabloları toplayın.</li>
+        <li><b>Rahat giyinin.</b> Hareketi engellemeyen kıyafet ve arkası kapalı, kaymayan bir terlik seçin.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band powder" id="takip">
   <h2>Her seansın raporu, her günün egzersizi</h2>
   <p class="intro">Hasta yakını uzakta olsa bile iyileşmeyi görür. Aşağıda diz protezi ameliyatı geçirmiş örnek bir hastanın takip ekranı var; seanslara dokunup raporları okuyabilir, egzersizleri işaretleyebilirsiniz.</p>
   <div class="track">
@@ -89,6 +132,7 @@
       <p class="big"><span id="aci"></span> <small>hedef 120°</small></p>
       <div class="bars" id="bars" role="group" aria-label="Seanslara göre diz bükme açısı"></div>
       <div id="rapor" class="report" aria-live="polite"></div>
+      <button id="sifirla" class="link" hidden>Eklediğim raporları kaldır</button>
     </div>
     <div class="panel">
       <h3>Bugünün egzersizleri</h3>
@@ -113,9 +157,27 @@
     </div>
     <img loading="lazy" src="https://images.pexels.com/photos/20860588/pexels-photo-20860588.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Üniformalı bir fizyoterapist hastanın bacağını esnetiyor">
   </div>
+  <form id="raporF" class="write">
+    <div><h3>Seans raporunu bir dakikada yazın</h3><p>Fizyoterapistin ekranını deneyin: raporu kaydedin, hastanın takip ekranına nasıl düştüğünü görün.</p></div>
+    <label for="rfA">Diz bükme açısı: <b id="rfAo">110°</b><input type="range" id="rfA" min="30" max="140" value="110"></label>
+    <label for="rfG">Ağrı düzeyi: <b id="rfGo">2/10</b><input type="range" id="rfG" min="0" max="10" value="2"></label>
+    <label for="rfN" class="wide">Seans notu<input id="rfN" maxlength="160" required placeholder="Örneğin: Bir kat merdiveni tutunarak çıktı"></label>
+    <button class="btn">Raporu kaydet</button>
+  </form>
 </section>
 
-<section class="band green" id="model">
+<section class="band navy" id="hakkimizda">
+  <h2>İyileşme sürecinde kimse yalnız kalmasın</h2>
+  <div class="about">
+    <img loading="lazy" src="https://images.pexels.com/photos/7551614/pexels-photo-7551614.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Uzman ve yaşlı hasta el ele vererek denge çalışması yapıyor">
+    <div><h3>Misyonumuz</h3><p>Hastaneye ulaşması zor olan hastaları, güvenebilecekleri ruhsatlı ve uzman fizyoterapistlerle kendi evlerinde buluşturmak.</p>
+    <h3>Vizyonumuz</h3><p>Evde fizik tedavinin randevudan son seansa kadar herkes için kolay bulunur, şeffaf ve ölçülebilir olması.</p></div>
+    <div><h3>Bizi farklı kılan</h3><p>Yalnızca randevu almazsınız. Seans raporları ve egzersiz takibi aynı yerde ilerler, aile de süreci uzaktan izler.</p>
+    <h3>Kimler kazanır</h3><p>Hasta yolda yorulmaz, yakını ne olduğunu bilir, fizyoterapist kendi bölgesinde düzenli hastaya ulaşır.</p></div>
+  </div>
+</section>
+
+<section class="band blue" id="model">
   <h2>FizyoHome iki kaynaktan gelir elde eder</h2>
   <p class="intro">Evde gerçekleşen seanslardan komisyon ve fizyoterapistlerden aylık profil öne çıkarma bedeli. Varsayımları değiştirin, aylık geliri görün.</p>
   <div class="calc">
@@ -148,12 +210,12 @@
 <footer class="band navy">
   <div class="foot">
     <div><p class="fname">FizyoHome</p><p>Bu site bir ödev projesi için hazırlanmış tanıtım sürümüdür. Gerçek randevu almaz; yazdığınız bilgiler yalnızca kendi tarayıcınızda kalır.</p></div>
-    <nav aria-label="Alt menü"><a href="#kimler">Kimler için</a><a href="#bul">Fizyoterapist bul</a><a href="#takip">Gelişim takibi</a><a href="#uzman">Fizyoterapistler için</a><a href="#model">Gelir modeli</a></nav>
+    <nav aria-label="Alt menü"><a href="#kimler">Kimler için</a><a href="#bul">Fizyoterapist bul</a><a href="#takip">Gelişim takibi</a><a href="#uzman">Fizyoterapistler için</a><a href="#hakkimizda">Hakkımızda</a><a href="#model">Gelir modeli</a></nav>
     <p class="cred">Fotoğraflar <a href="https://www.pexels.com/license/">Pexels lisansı</a> ile kullanılmıştır: <span id="kredi"></span>. Fotoğraflardaki kişilerin FizyoHome ile ilgisi yoktur.</p>
   </div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgBas"><button class="x" id="kapat" aria-label="Kapat">×</button><div id="dlgIc"></div></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
