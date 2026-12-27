@@ -8,6 +8,7 @@ Ameliyat sonrası iyileşme sürecinde olan, felçli, yaşlı veya hareket kıs�
 - Profil, değerlendirmeler ve randevu oluşturma (tanıtım amaçlı, veriler yalnızca tarayıcıda saklanır)
 - Üç soruda uygun uzmanlık alanını gösteren yönlendirme
 - Fizyoterapist gözünden seans raporu yazma denemesi
+- Süreli egzersiz kartları ve favori fizyoterapistler
 - Yaşlı kullanıcılar için yazıları büyütme düğmesi
 - Seans gelişim raporları ve günlük egzersiz takibi
 - Gelir modeli hesaplayıcısı: seans komisyonu ve aylık profil öne çıkarma bedeli

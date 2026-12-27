@@ -42,15 +42,14 @@ $('nav').onclick = () => menu(false);
 
 /* Kimler için */
 $('who').innerHTML = KIM.map(([k, f, b, t, alt]) => `<article><img loading="lazy" src="${foto(f, 800)}" alt="${alt}"><h3>${b}</h3><p>${t}</p><button data-alan="${k}">Uzmanları gör</button></article>`).join('');
-$('who').onclick = e => { const k = e.target.dataset.alan; if (k) { $('fAlan').value = k; listele(); git(); } };
-$('kredi').innerHTML = ['7551622','7551611','7551608','20860588','7551627','7551614',...KIM.map(k => k[1])].map((id, i) => `<a href="https://www.pexels.com/photo/${id}/">${i + 1}</a>`).join(', ');
+$('who').onclick = e => { const k = e.target.dataset.alan; if (k) { $('fAlan').value = k; yalnizFav = false; listele(); git(); } };
 
 /* Arama ve liste */
 const ilceler = Object.keys(ILCE).map(i => `<option${i === 'Kadıköy' ? ' selected' : ''}>${i}</option>`).join('');
 const alanlar = '<option value="">Tümü</option>' + Object.entries(ALAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 for (const p of ['ara', 'f']) { $(p + 'Ilce').innerHTML = ilceler; $(p + 'Alan').innerHTML = alanlar; }
 const git = () => $('bul').scrollIntoView();
-$('ara').onsubmit = e => { e.preventDefault(); $('fIlce').value = $('araIlce').value; $('fAlan').value = $('araAlan').value; listele(); git(); };
+$('ara').onsubmit = e => { e.preventDefault(); $('fIlce').value = $('araIlce').value; $('fAlan').value = $('araAlan').value; yalnizFav = false; listele(); git(); };
 for (const id of ['fIlce', 'fAlan', 'fSira']) $(id).onchange = () => listele();
 
 const km = (a, b) => {
@@ -61,21 +60,24 @@ const km = (a, b) => {
 const harf = ad => ad.split(' ').map(s => s[0]).join('');
 const nokta = n => n.toFixed(1).replace('.', ',');
 
+let fav = store.get('fav', []), yalnizFav = false;
 function listele() {
   const i = $('fIlce').value, a = $('fAlan').value, s = $('fSira').value;
-  const l = UZMAN.filter(u => !a || u.alan.includes(a)).map(u => ({...u, km: km(i, u.ilce)}));
+  const l = UZMAN.filter(u => (!a || u.alan.includes(a)) && (!yalnizFav || fav.includes(u.id))).map(u => ({...u, km: km(i, u.ilce)}));
   l.sort({yakin: (x, y) => x.km - y.km, puan: (x, y) => y.puan - x.puan || y.yorum - x.yorum, ucret: (x, y) => x.ucret - y.ucret}[s]);
   $('sonuc').textContent = l.length + ' uzman bulundu';
+  $('favSay').textContent = fav.length; $('favF').setAttribute('aria-pressed', yalnizFav);
   $('liste').innerHTML = l.map(u => `<article class="card${u.one ? ' one' : ''}">
     <div class="av" aria-hidden="true">${harf(u.ad)}</div>
     <div>${u.one ? '<span class="tag">Öne çıkan</span>' : ''}<h3>Fzt. ${u.ad}</h3>
     <p><b>★ ${nokta(u.puan)}</b> (${u.yorum} yorum), ${u.yil} yıl deneyim</p>
     <p>${u.ilce}, ${u.km < 1 ? 'sizin ilçenizde' : 'yaklaşık ' + Math.round(u.km) + ' km'}</p>
     <div class="chips">${u.alan.map(k => `<span>${ALAN[k]}</span>`).join('')}</div></div>
-    <div class="end"><strong>${tl(u.ucret)} <small>/ seans</small></strong><button class="btn" data-id="${u.id}" aria-label="Fzt. ${u.ad} için profil ve randevu">Profil ve randevu</button></div>
-  </article>`).join('');
+    <div class="end"><strong>${tl(u.ucret)} <small>/ seans</small></strong><button class="heart" data-fav="${u.id}" aria-pressed="${fav.includes(u.id)}" aria-label="Fzt. ${u.ad} favorilerde">♥</button><button class="btn" data-id="${u.id}" aria-label="Fzt. ${u.ad} için profil ve randevu">Profil ve randevu</button></div>
+  </article>`).join('') || '<p>Bu seçimle eşleşen favoriniz yok. Kartlardaki kalbe dokunarak uzman kaydedebilirsiniz.</p>';
 }
-$('liste').onclick = e => { const id = e.target.dataset.id; if (id) randevuAc(UZMAN.find(u => u.id == id)); };
+$('favF').onclick = () => { yalnizFav = !yalnizFav; listele(); };
+$('liste').onclick = e => { const f = +e.target.dataset.fav; if (f) { fav = fav.includes(f) ? fav.filter(x => x !== f) : [...fav, f]; store.set('fav', fav); listele(); document.querySelector(`[data-fav="${f}"]`)?.focus(); return; } const id = e.target.dataset.id; if (id) randevuAc(UZMAN.find(u => u.id == id)); };
 
 /* Yönlendirme */
 const YON = {
@@ -93,7 +95,7 @@ const yonBul = () => {
   return k;
 };
 $('yon').onchange = yonBul;
-$('yon').onsubmit = e => { e.preventDefault(); $('fAlan').value = yonBul(); listele(); git(); };
+$('yon').onsubmit = e => { e.preventDefault(); $('fAlan').value = yonBul(); yalnizFav = false; listele(); git(); };
 yonBul();
 
 /* Yazı boyutu */
@@ -199,6 +201,36 @@ $('egz').innerHTML = EGZ.map(([a, m], i) => `<label for="e${i}"><input type="che
 const egzYaz = () => { $('egzSay').textContent = bitti.length + '/' + EGZ.length; $('egzBar').style.width = bitti.length / EGZ.length * 100 + '%'; };
 $('egz').onchange = () => { bitti = EGZ.map((_, i) => i).filter(i => $('e' + i).checked); store.set('egz', {gun: bugun, bitti}); egzYaz(); };
 egzYaz();
+
+/* Süreli egzersizler */
+const HAREKET = [
+  ['11674389','Oturarak kol kaldırma','Sandalyede dik oturun. İki kolu yavaşça yukarı kaldırın, nefes vererek indirin.',30,'Yaşlılar sandalyede oturup kollarını yukarı kaldırıyor'],
+  ['11674390','Kolları yana açma','Omuzları gevşetin. Kolları omuz hizasında yana açın, kısa bir an bekleyip kapatın.',30,'Sandalyede oturan bir kişi kollarını iki yana açıyor'],
+  ['12085633','Topla uzanma','Hafif bir topu iki elle tutun. Baş hizasına kaldırıp kucağınıza geri getirin.',40,'Bir grup yaşlı oturarak küçük topları havaya kaldırıyor'],
+  ['34328480','Destekle yürüyüş','Yürüteçle, yanınızda biri varken düz bir zeminde küçük adımlarla yürüyün.',60,'Yaşlı bir kişi yürüteçle, yanındaki görevliyle birlikte yürüyor']
+];
+$('moves').innerHTML = HAREKET.map(([f, ad, t, sn, alt], i) => `<article><img loading="lazy" src="${foto(f, 700)}" alt="${alt}"><div><h3>${ad}</h3><p>${t}</p><div class="meter"><i></i></div><p class="sure"><b role="timer">${sn} sn</b><button class="btn" data-h="${i}" aria-label="${ad}: başlat">Başlat</button></p></div></article>`).join('');
+let sayac, aktif = -1;
+const hYaz = (i, kalan, durum) => {
+  const k = $('moves').children[i], sn = HAREKET[i][3], b = k.querySelector('button');
+  k.querySelector('b').textContent = durum === 'bitti' ? 'Tamamlandı' : kalan + ' sn';
+  k.querySelector('.meter i').style.width = (sn - kalan) / sn * 100 + '%';
+  b.textContent = durum === 'sayiyor' ? 'Durdur' : durum === 'bitti' ? 'Tekrarla' : 'Başlat';
+  b.setAttribute('aria-label', HAREKET[i][1] + ': ' + b.textContent.toLocaleLowerCase('tr'));
+};
+$('moves').onclick = e => {
+  if (!e.target.dataset.h) return;
+  const i = +e.target.dataset.h, onceki = aktif;
+  clearInterval(sayac); aktif = -1;
+  if (onceki >= 0) hYaz(onceki, HAREKET[onceki][3]);
+  if (onceki === i) return;
+  const son = Date.now() + HAREKET[i][3] * 1000;
+  aktif = i; hYaz(i, HAREKET[i][3], 'sayiyor');
+  sayac = setInterval(() => {
+    const kalan = Math.max(0, Math.ceil((son - Date.now()) / 1000));
+    if (kalan) hYaz(i, kalan, 'sayiyor'); else { clearInterval(sayac); aktif = -1; hYaz(i, 0, 'bitti'); }
+  }, 250);
+};
 
 /* Gelir hesaplayıcı */
 const AYAR = [

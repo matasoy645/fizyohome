@@ -8,18 +8,18 @@
 <meta property="og:title" content="FizyoHome: evde fizik tedavi">
 <meta property="og:description" content="Size en yakın fizyoterapisti bulun, evinize randevu alın, gelişimi dijital olarak takip edin.">
 <meta property="og:image" content="https://images.pexels.com/photos/7551622/pexels-photo-7551622.jpeg?auto=compress&cs=tinysrgb&w=1200">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 19 20 5l16 14v17H4z' fill='%2316294d'/%3E%3Cpath d='M20 14v16M12 22h16' stroke='%23a6c8ee' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 19 20 5l16 14v17H4z' fill='%2316294d'/%3E%3Cpath d='M20 14v16M12 22h16' stroke='%23ff4b4f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
 <header class="top">
   <a class="logo" href="#" aria-label="FizyoHome ana sayfa">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 5l16 14v17H4z" fill="#16294d"/><path d="M20 14v16M12 22h16" stroke="#a6c8ee" stroke-width="5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 5l16 14v17H4z" fill="#16294d"/><path d="M20 14v16M12 22h16" stroke="#ff4b4f" stroke-width="5" stroke-linecap="round"/></svg>
     FizyoHome
   </a>
   <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="nav">Menü</button>
@@ -103,7 +103,7 @@
     <label for="fIlce">İlçe<select id="fIlce"></select></label>
     <label for="fAlan">Uzmanlık<select id="fAlan"></select></label>
     <label for="fSira">Sıralama<select id="fSira"><option value="yakin">En yakın</option><option value="puan">En yüksek puan</option><option value="ucret">En düşük ücret</option></select></label>
-    <p id="sonuc" aria-live="polite"></p>
+    <div class="favs"><button id="favF" class="mine" aria-pressed="false">♥ Favorilerim <b id="favSay">0</b></button><p id="sonuc" aria-live="polite"></p></div>
   </div>
   <div class="list" id="liste"></div>
 </section>
@@ -144,6 +144,12 @@
   </div>
 </section>
 
+<section class="band pale" id="egzersizler">
+  <h2>Seanslar arasında birlikte hareket edelim</h2>
+  <p class="intro">Bir egzersiz seçin, süre başlasın. Bu hareketleri yalnızca fizyoterapistiniz uygun gördüyse yapın; ağrı, baş dönmesi veya nefes darlığı olursa hemen durun.</p>
+  <div class="moves" id="moves"></div>
+</section>
+
 <section class="band" id="uzman">
   <div class="split flip">
     <div>
@@ -174,6 +180,25 @@
     <h3>Vizyonumuz</h3><p>Evde fizik tedavinin randevudan son seansa kadar herkes için kolay bulunur, şeffaf ve ölçülebilir olması.</p></div>
     <div><h3>Bizi farklı kılan</h3><p>Yalnızca randevu almazsınız. Seans raporları ve egzersiz takibi aynı yerde ilerler, aile de süreci uzaktan izler.</p>
     <h3>Kimler kazanır</h3><p>Hasta yolda yorulmaz, yakını ne olduğunu bilir, fizyoterapist kendi bölgesinde düzenli hastaya ulaşır.</p></div>
+  </div>
+</section>
+
+<section class="band" id="fark">
+  <div class="split diff">
+    <div>
+      <h2>Kendi başınıza aramak yerine</h2>
+      <table>
+        <thead><tr><th scope="col">Konu</th><th scope="col">Kendi başınıza</th><th scope="col">FizyoHome ile</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Uzman bulma</th><td>Tanıdık tavsiyesi, tek tek telefon</td><td>İlçe ve uzmanlığa göre tek liste</td></tr>
+          <tr><th scope="row">Güven</th><td>Belgeleri siz sorarsınız</td><td>Ruhsat, profil yayınlanmadan incelenir</td></tr>
+          <tr><th scope="row">Randevu</th><td>Mesajlaşarak gün aramak</td><td>Boş saatleri görüp seçmek</td></tr>
+          <tr><th scope="row">Gelişim</th><td>Akılda kalanlar ve notlar</td><td>Her seans için dijital rapor</td></tr>
+          <tr><th scope="row">Aile</th><td>Bilgi almak için aramak</td><td>Takip ekranından görmek</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <img loading="lazy" src="https://images.pexels.com/photos/18429415/pexels-photo-18429415.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Yaşlı bir kadın ve ona destek olan görevli el ele tutuşup sohbet ediyor">
   </div>
 </section>
 
@@ -210,12 +235,11 @@
 <footer class="band navy">
   <div class="foot">
     <div><p class="fname">FizyoHome</p><p>Bu site bir ödev projesi için hazırlanmış tanıtım sürümüdür. Gerçek randevu almaz; yazdığınız bilgiler yalnızca kendi tarayıcınızda kalır.</p></div>
-    <nav aria-label="Alt menü"><a href="#kimler">Kimler için</a><a href="#bul">Fizyoterapist bul</a><a href="#takip">Gelişim takibi</a><a href="#uzman">Fizyoterapistler için</a><a href="#hakkimizda">Hakkımızda</a><a href="#model">Gelir modeli</a></nav>
-    <p class="cred">Fotoğraflar <a href="https://www.pexels.com/license/">Pexels lisansı</a> ile kullanılmıştır: <span id="kredi"></span>. Fotoğraflardaki kişilerin FizyoHome ile ilgisi yoktur.</p>
+    <nav aria-label="Alt menü"><a href="#kimler">Kimler için</a><a href="#bul">Fizyoterapist bul</a><a href="#takip">Gelişim takibi</a><a href="#egzersizler">Egzersizler</a><a href="#fark">Neden FizyoHome</a><a href="#uzman">Fizyoterapistler için</a><a href="#hakkimizda">Hakkımızda</a><a href="#model">Gelir modeli</a></nav>
   </div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgBas"><button class="x" id="kapat" aria-label="Kapat">×</button><div id="dlgIc"></div></dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
