@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FizyoHome: evde fizik tedavi</title>
+<meta name="description" content="Ameliyat sonrası, felçli, yaşlı veya hareket kısıtlılığı olan hastaları ruhsatlı fizyoterapistlerle evlerinde buluşturan randevu ve takip platformu.">
+<meta property="og:title" content="FizyoHome: evde fizik tedavi">
+<meta property="og:description" content="Size en yakın fizyoterapisti bulun, evinize randevu alın, gelişimi dijital olarak takip edin.">
+<meta property="og:image" content="https://images.pexels.com/photos/7551622/pexels-photo-7551622.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 19 20 5l16 14v17H4z' fill='%23262b4f'/%3E%3Cpath d='M20 14v16M12 22h16' stroke='%23f6d658' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="FizyoHome ana sayfa">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 5l16 14v17H4z" fill="#262b4f"/><path d="M20 14v16M12 22h16" stroke="#f6d658" stroke-width="5" stroke-linecap="round"/></svg>
+    FizyoHome
+  </a>
+  <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav id="nav">
+    <a href="#kimler">Kimler için</a>
+    <a href="#bul">Fizyoterapist bul</a>
+    <a href="#takip">Gelişim takibi</a>
+    <a href="#model">Gelir modeli</a>
+    <a href="#sss">Sorular</a>
+    <button id="randevuBtn" class="mine">Randevularım <b id="randevuSay">0</b></button>
+  </nav>
+</header>
+
+<main id="icerik">
+
+<section class="hero">
+  <div class="lead">
+    <h1>Fizyoterapistiniz evinize gelsin</h1>
+    <p>Ameliyat sonrası iyileşen, felç geçirmiş, yaşlı ya da hareket etmekte zorlanan hastaları ruhsatlı fizyoterapistlerle buluşturuyoruz. Uzmanı seçin, randevuyu alın, gelişimi birlikte izleyin.</p>
+    <form id="ara" class="search">
+      <label for="araIlce">İlçeniz<select id="araIlce"></select></label>
+      <label for="araAlan">İhtiyacınız<select id="araAlan"></select></label>
+      <button class="btn">Fizyoterapist bul</button>
+    </form>
+  </div>
+  <img src="https://images.pexels.com/photos/7551622/pexels-photo-7551622.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Evinin salonunda yaşlı bir hastanın kol egzersizine destek olan uzman" fetchpriority="high">
+</section>
+
+<section class="band" id="kimler">
+  <h2>Hastaneye gitmek zorsa, tedavi eve gelir</h2>
+  <div class="who" id="who"></div>
+</section>
+
+<section class="band navy" id="nasil">
+  <div class="split">
+    <img loading="lazy" src="https://images.pexels.com/photos/7551611/pexels-photo-7551611.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Hasta, uzmanın karşısında evinde kol egzersizi yapıyor">
+    <div>
+      <h2>Dört adımda ilk seans</h2>
+      <ol class="steps">
+        <li><h3>Yakınınızdaki uzmanları görün</h3><p>İlçenizi ve ihtiyacınızı seçin. Liste, size en yakın fizyoterapistten başlar.</p></li>
+        <li><h3>Uzmanlığı ve yorumları karşılaştırın</h3><p>Her profilde uzmanlık alanları, deneyim, seans ücreti ve hasta değerlendirmeleri yer alır.</p></li>
+        <li><h3>Günü ve saati seçin</h3><p>Hasta ya da hasta yakını birkaç dakikada ev seansı oluşturur.</p></li>
+        <li><h3>Gelişimi takip edin</h3><p>Fizyoterapist her seanstan sonra rapor yazar, siz de günlük egzersizleri işaretlersiniz.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bul">
+  <h2>Size en yakın fizyoterapistler</h2>
+  <p class="note">Bu listedeki kişiler, puanlar ve yorumlar tanıtım amaçlı örneklerdir. Uzaklıklar ilçe merkezleri arasında yaklaşık hesaplanır.</p>
+  <div class="filters">
+    <label for="fIlce">İlçe<select id="fIlce"></select></label>
+    <label for="fAlan">Uzmanlık<select id="fAlan"></select></label>
+    <label for="fSira">Sıralama<select id="fSira"><option value="yakin">En yakın</option><option value="puan">En yüksek puan</option><option value="ucret">En düşük ücret</option></select></label>
+    <p id="sonuc" aria-live="polite"></p>
+  </div>
+  <div class="list" id="liste"></div>
+</section>
+
+<section class="band yellow" id="takip">
+  <h2>Her seansın raporu, her günün egzersizi</h2>
+  <p class="intro">Hasta yakını uzakta olsa bile iyileşmeyi görür. Aşağıda diz protezi ameliyatı geçirmiş örnek bir hastanın takip ekranı var; seanslara dokunup raporları okuyabilir, egzersizleri işaretleyebilirsiniz.</p>
+  <div class="track">
+    <div class="panel">
+      <h3>Diz bükme açısı</h3>
+      <p class="big"><span id="aci"></span> <small>hedef 120°</small></p>
+      <div class="bars" id="bars" role="group" aria-label="Seanslara göre diz bükme açısı"></div>
+      <div id="rapor" class="report" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h3>Bugünün egzersizleri</h3>
+      <p class="big"><span id="egzSay"></span> <small>tamamlandı</small></p>
+      <div class="meter"><i id="egzBar"></i></div>
+      <div id="egz" class="todo"></div>
+    </div>
+    <img loading="lazy" src="https://images.pexels.com/photos/7551608/pexels-photo-7551608.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Uzman ve hasta, aydınlık bir salonda karşılıklı egzersiz yapıyor">
+  </div>
+</section>
+
+<section class="band" id="uzman">
+  <div class="split flip">
+    <div>
+      <h2>Fizyoterapistler için kendi takvimi olan bir iş</h2>
+      <ul class="plain">
+        <li><b>Yalnızca ruhsatlı uzmanlar.</b> Profil, diploma ve mesleki belgeler incelendikten sonra yayına alınır.</li>
+        <li><b>Kendi bölgeniz, kendi saatleriniz.</b> Hizmet verdiğiniz ilçeleri, uygun saatleri ve seans ücretini siz belirlersiniz.</li>
+        <li><b>Seans oldukça ödeme.</b> Komisyon yalnızca gerçekleşen seanslardan alınır.</li>
+        <li><b>İsterseniz öne çıkın.</b> Aylık bedelle profiliniz aramalarda “Öne çıkan” etiketiyle görünür.</li>
+      </ul>
+    </div>
+    <img loading="lazy" src="https://images.pexels.com/photos/20860588/pexels-photo-20860588.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Üniformalı bir fizyoterapist hastanın bacağını esnetiyor">
+  </div>
+</section>
+
+<section class="band green" id="model">
+  <h2>FizyoHome iki kaynaktan gelir elde eder</h2>
+  <p class="intro">Evde gerçekleşen seanslardan komisyon ve fizyoterapistlerden aylık profil öne çıkarma bedeli. Varsayımları değiştirin, aylık geliri görün.</p>
+  <div class="calc">
+    <div class="sliders" id="sliders"></div>
+    <div class="total">
+      <p>Tahmini aylık gelir</p>
+      <strong id="toplam"></strong>
+      <div class="stackbar" aria-hidden="true"><i id="pK"></i><i id="pO"></i></div>
+      <p class="row"><span class="k">Seans komisyonu</span><b id="gK"></b></p>
+      <p class="row"><span class="o">Profil öne çıkarma</span><b id="gO"></b></p>
+      <small>Rakamlar gerçek veri değil, örnek varsayımlardır. Vergi ve giderler dahil değildir.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sss">
+  <div class="faq">
+    <h2>Sık sorulan sorular</h2>
+    <div>
+      <details open><summary>Randevuyu hasta yakını alabilir mi?</summary><p>Evet. Randevu formunda hastanın adını ve kendi iletişim bilginizi yazmanız yeterli. Raporları da birlikte takip edebilirsiniz.</p></details>
+      <details><summary>Doktor yönlendirmesi gerekir mi?</summary><p>Fizyoterapi programı, hekimin koyduğu tanıya göre planlanır. Seanstan önce tanı, ameliyat raporu ve varsa hekim önerilerini hazır bulundurun.</p></details>
+      <details><summary>Evde özel bir alet gerekiyor mu?</summary><p>Çoğu egzersiz için sağlam bir sandalye, yatak ve biraz boş alan yeterlidir. Gerekli ekipmanı fizyoterapist seanstan önce sizinle konuşur.</p></details>
+      <details><summary>Fizyoterapistin ruhsatlı olduğunu nasıl bileceğim?</summary><p>Platform modelinde belgeleri incelenmemiş hiçbir profil yayına alınmaz. İlk seansta kimlik ve belge görmek de hakkınızdır.</p></details>
+      <details><summary>Acil durumda ne yapmalıyım?</summary><p>FizyoHome acil sağlık hizmeti vermez. Ani güç kaybı, konuşma bozukluğu, göğüs ağrısı veya nefes darlığında hemen <a href="tel:112">112</a>’yi arayın.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band navy">
+  <div class="foot">
+    <div><p class="fname">FizyoHome</p><p>Bu site bir ödev projesi için hazırlanmış tanıtım sürümüdür. Gerçek randevu almaz; yazdığınız bilgiler yalnızca kendi tarayıcınızda kalır.</p></div>
+    <nav aria-label="Alt menü"><a href="#kimler">Kimler için</a><a href="#bul">Fizyoterapist bul</a><a href="#takip">Gelişim takibi</a><a href="#uzman">Fizyoterapistler için</a><a href="#model">Gelir modeli</a></nav>
+    <p class="cred">Fotoğraflar <a href="https://www.pexels.com/license/">Pexels lisansı</a> ile kullanılmıştır: <span id="kredi"></span>. Fotoğraflardaki kişilerin FizyoHome ile ilgisi yoktur.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgBas"><button class="x" id="kapat" aria-label="Kapat">×</button><div id="dlgIc"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
